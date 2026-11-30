@@ -1,8 +1,8 @@
 class CloudGallery < Formula
   desc "Stream-first photo browser for OneDrive, Google Drive, Dropbox & folders"
   homepage "https://github.com/balshaansingh29/CloudGallery"
-  url "https://github.com/balshaansingh29/CloudGallery/archive/refs/tags/v1.1.tar.gz"
-  sha256 "4e7f8b56b1969d42976a0afd98b3deafb4833cbba8a2e787af50f91a3eeef134"
+  url "https://github.com/balshaansingh29/CloudGallery/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "15ee51f275dc781591eec80764641da14d192ff0992c6b6a55159d204b55eee6"
   head "https://github.com/balshaansingh29/CloudGallery.git", branch: "main"
 
   depends_on xcode: ["15.0", :build]
@@ -63,14 +63,19 @@ class CloudGallery < Formula
     (bin/"cloud-gallery").write <<~SH
       #!/bin/bash
       SRC="#{opt_prefix}/CloudGallery.app"
-      DEST="/Applications/CloudGallery.app"
+      DEST_DIR="/Applications"
+      if [ ! -w "$DEST_DIR" ]; then
+        DEST_DIR="$HOME/Applications"
+        /bin/mkdir -p "$DEST_DIR"
+      fi
+      DEST="$DEST_DIR/CloudGallery.app"
       if [ ! -e "$DEST" ]; then
-        if [ -w "/Applications" ]; then
-          /usr/bin/ditto "$SRC" "$DEST"
+        STAGED="$DEST_DIR/.CloudGallery.app.new.$$"
+        /bin/rm -rf "$STAGED"
+        if /usr/bin/ditto "$SRC" "$STAGED"; then
+          /bin/mv "$STAGED" "$DEST" || /bin/rm -rf "$STAGED"
         else
-          /bin/mkdir -p "$HOME/Applications"
-          DEST="$HOME/Applications/CloudGallery.app"
-          [ -e "$DEST" ] || /usr/bin/ditto "$SRC" "$DEST"
+          /bin/rm -rf "$STAGED"
         fi
       fi
       exec /usr/bin/open -a "$DEST" "$@"
