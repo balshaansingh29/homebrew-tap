@@ -1,17 +1,22 @@
 # 🍺 Homebrew Tap for Cloud Gallery
 
-Official Homebrew Cask tap for [**Cloud Gallery**](https://github.com/balshaansingh29/CloudGallery).
+Official Homebrew Tap (Formula + Cask) for [**Cloud Gallery**](https://github.com/balshaansingh29/CloudGallery).
 
-## Install
+## Setup
 
 ```bash
 brew tap balshaansingh29/tap
 brew trust balshaansingh29/tap
-brew install --cask --no-quarantine balshaansingh29/tap/cloud-gallery
 ```
 
-## Upgrade
+## Install via Formula *(Builds from source, no quarantine)*
 
 ```bash
-brew upgrade --cask cloud-gallery
+brew install --formula balshaansingh29/tap/cloud-gallery
+```
+
+## Install via Cask *(Pre-built DMG)*
+
+```bash
+brew install --cask --no-quarantine balshaansingh29/tap/cloud-gallery
 ```
