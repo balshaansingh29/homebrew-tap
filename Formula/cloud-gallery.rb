@@ -1,8 +1,8 @@
 class CloudGallery < Formula
   desc "Stream-first photo browser for OneDrive, Google Drive, Dropbox & folders"
   homepage "https://github.com/balshaansingh29/CloudGallery"
-  url "https://github.com/balshaansingh29/CloudGallery/archive/refs/tags/v1.2.1.tar.gz"
-  sha256 "3b395ef56e6a1e008a866f8e91557509c0259b9711ce443330cd86497e01d39a"
+  url "https://github.com/balshaansingh29/CloudGallery/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "10b9b7588b9413474bc12c765d60565cc4d2c770275e1dc2400f7a7d2fe899de"
   head "https://github.com/balshaansingh29/CloudGallery.git", branch: "main"
 
   depends_on xcode: ["15.0", :build]
@@ -18,6 +18,9 @@ class CloudGallery < Formula
 
     cp "#{bin_path}/CloudGallery", app/"Contents/MacOS/CloudGallery"
     cp "Resources/AppIcon.icns", app/"Contents/Resources/AppIcon.icns"
+    if File.directory?("Sources/CloudGallery/Resources/SFaceEmbedder.mlmodelc")
+      cp_r "Sources/CloudGallery/Resources/SFaceEmbedder.mlmodelc", app/"Contents/Resources/SFaceEmbedder.mlmodelc"
+    end
 
     icon_keys = "<key>CFBundleIconFile</key><string>AppIcon</string>"
     if File.directory?("Design/AppIcon.icon") && which("xcrun")
